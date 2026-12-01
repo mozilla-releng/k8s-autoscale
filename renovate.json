@@ -2,5 +2,23 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>mozilla-releng/reps:renovate-preset.json5"
+  ],
+  "customManagers": [
+    {
+      "description": "Update the python base image version passed as a docker-image build arg",
+      "customType": "regex",
+      "managerFilePatterns": ["/^taskcluster/kinds/docker-image/kind\\.yml$/"],
+      "matchStrings": ["PYTHON_VERSION: \"(?<currentValue>[^\"@]+)@(?<currentDigest>sha256:[a-f0-9]+)\""],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "python"
+    },
+    {
+      "description": "Update the uv image version passed as a docker-image build arg",
+      "customType": "regex",
+      "managerFilePatterns": ["/^taskcluster/kinds/docker-image/kind\\.yml$/"],
+      "matchStrings": ["UV_VERSION: \"(?<currentValue>[^\"@]+)@(?<currentDigest>sha256:[a-f0-9]+)\""],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/astral-sh/uv"
+    }
   ]
 }

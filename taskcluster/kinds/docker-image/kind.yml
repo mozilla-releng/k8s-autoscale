@@ -8,8 +8,8 @@ transforms:
 
 task-defaults:
     args:
-        PYTHON_VERSION: "3.14.2"
-        UV_VERSION: "0.7.13"
+        PYTHON_VERSION: "3.14.2@sha256:fbf695a1b7e4fd39dfac43165c0da0949262531ecd8e901abe641d79f596af80"
+        UV_VERSION: "0.7.13@sha256:6c1e19020ec221986a210027040044a5df8de762eb36d5240e382bc41d7a9043"
 
 tasks:
     k8s_autoscale: {}
