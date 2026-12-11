@@ -3,6 +3,7 @@ trust-domain: "releng"
 task-priority: low
 
 taskgraph:
+  decision-parameters: 'k8s_autoscale_taskgraph.parameters:get_decision_parameters'
   cached-task-prefix: "releng.v2.k8s-autoscale"
   repositories:
     k8s_autoscale:
